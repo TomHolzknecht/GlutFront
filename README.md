@@ -2,7 +2,7 @@
 
 Tower-Defense im Kohlestollen. Das ganze Spiel ist eine einzige Datei (`index.html`), ohne Build-Schritt und ohne externe Dateien. Es läuft auf GitHub Pages und offline.
 
-Spielen: https://tomholzknechtnetapp.github.io/GlutFront/
+Spielen: https://tomholzknecht.github.io/GlutFront/
 
 ## So funktioniert es
 
