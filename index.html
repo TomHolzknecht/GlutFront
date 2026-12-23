@@ -2182,12 +2182,25 @@ function syncBuildMenuUI(){
 /* =========================================================
    SPIELSTART / BILDSCHIRMWECHSEL
    ========================================================= */
+/* Der Titel ist je nach Schrift des Geraets unterschiedlich breit. Passt er nicht in
+   die Zeile, schrumpft er genau so weit, dass Wort und Druckschatten hineinpassen. */
+function fitStartTitle(){
+  const el = document.querySelector('.start-title');
+  if (!el || !el.clientWidth) return; // Startbildschirm gerade nicht sichtbar
+  el.style.fontSize = '';
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const size = parseFloat(getComputedStyle(el).fontSize);
+  const need = range.getBoundingClientRect().width + size * 0.045;
+  if (need > el.clientWidth) el.style.fontSize = Math.floor(size * el.clientWidth / need) + 'px';
+}
+
 function showScreen(name){
   state.screen = name;
   dom.startScreen.classList.toggle('hidden', name !== 'start');
   dom.gameScreen.classList.toggle('active', name === 'game');
   document.body.classList.toggle('in-game', name === 'game');
-  if (name === 'start') window.scrollTo(0, 0);
+  if (name === 'start'){ window.scrollTo(0, 0); fitStartTitle(); }
 }
 
 function startGame(mapKey){
@@ -5604,6 +5617,7 @@ function wireEvents(){
   window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 250));
   window.addEventListener('keydown', handleKeyDown);
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('resize', fitStartTitle);
 
   dom.settingsBtn.addEventListener('click', openSettingsModal);
   dom.startSettingsBtn.addEventListener('click', openSettingsModal);
